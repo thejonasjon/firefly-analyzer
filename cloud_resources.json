@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "type": "s3_bucket",
+    "name": "logs-bucket",
+    "region": "us-east-1",
+    "tags": {
+      "env": "prod",
+      "team": "devops"
+    },
+    "versioning": true,
+    "allowed_ips": ["10.0.0.1", "10.0.0.2"]
+  },
+  {
+    "id": "2",
+    "type": "ec2_instance",
+    "name": "backend-server",
+    "instance_type": "t3.medium",
+    "security_groups": [
+      {
+        "name": "web-sg",
+        "port": 80
+      }
+    ]
+  }
+]

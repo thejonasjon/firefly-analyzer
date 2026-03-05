@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "type": "s3_bucket",
+    "name": "logs-bucket",
+    "region": "us-east-1",
+    "tags": {
+      "env": "prod",
+      "team": "platform"
+    },
+    "versioning": false,
+    "allowed_ips": ["10.0.0.2", "10.0.0.1"]
+  }
+]

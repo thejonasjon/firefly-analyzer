@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  localstack:
+    image: localstack/localstack
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/health"]
+      interval: 5s
+      retries: 5
+
+  firefly:
+    build: .
+    container_name: firefly_analyzer
+    depends_on:
+      - localstack
+    environment:
+      - AWS_ENDPOINT=http://localstack:4566
+    volumes:
+      - ./cloud_resources.json:/app/cloud_resources.json
+      - ./iac_resources.json:/app/iac_resources.json
+      - ./output:/app/output
