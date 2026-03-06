@@ -86,19 +86,26 @@ python -m firefly.cli --cloud cloud_resources.json --iac iac_resources.json --ou
 ---
 
 ## Run with Docker
-
 1. Make sure Docker Desktop is running.
 2. Build and start the services:
+
 ```bash
 docker compose up --build
 ```
 
-- localstack container will start with S3
-- firefly container will run analyzer and optionally upload report
-
-3. Check S3 bucket contents (inside LocalStack):
+3. Check S3 bucket contents inside LocalStack:
 ```bash
 docker exec -it localstack awslocal s3 ls
+```
+- firefly container will run the analyzer and optionally upload the report to S3 (LocalStack)
+
+4. List files in the firefly-reports bucket:
+```bash
+docker exec -it localstack awslocal s3 ls s3://firefly-reports/
+```
+
+5. View the uploaded report:
+```bash
 docker exec -it localstack awslocal s3 cp s3://firefly-reports/report.json - | cat
 ```
 

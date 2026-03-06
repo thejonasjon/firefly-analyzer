@@ -1,6 +1,10 @@
 # cli.py
+
 import argparse
 from firefly.main import run_analysis
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Cloud to IaC Drift Analyzer")
